@@ -29,23 +29,13 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        #wrapper {
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
         #presentation {
             width: 1920px;
             height: 1080px;
             position: absolute;
-            top: 0;
-            left: 0;
             overflow: hidden;
             background-color: #051008;
-            transform-origin: top left;
+            transform-origin: center center; /* I-scale gikan sa tunga */
         }
 
         /* BACKGROUND */
@@ -56,6 +46,7 @@
             background-size: cover;
             background-position: center;
             animation: slowZoom 30s infinite alternate linear;
+            pointer-events: none; /* Dili ma-click ang background */
         }
 
         @keyframes slowZoom {
@@ -68,6 +59,7 @@
             inset: 0;
             background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0) 100%);
             z-index: 1;
+            pointer-events: none;
         }
 
         .particles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -91,8 +83,8 @@
             background: rgba(15, 25, 20, 0.8);
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 50%;
-            width: 60px;
-            height: 60px;
+            width: 70px;
+            height: 70px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -123,8 +115,8 @@
             background: transparent;
             border: none;
             color: rgba(255,255,255,0.6);
-            padding: 15px 30px;
-            font-size: 20px;
+            padding: 20px 40px;
+            font-size: 24px;
             font-weight: 700;
             cursor: pointer;
             font-family: 'Montserrat', sans-serif;
@@ -154,11 +146,12 @@
         /* TITLE VIEW */
         #title-view {
             position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; text-align: center; transition: opacity 1s ease, transform 1s ease;
+            justify-content: center; align-items: center; text-align: center; transition: opacity 0.8s ease, transform 0.8s ease;
+            cursor: pointer;
         }
         #title-view.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
 
-        .title-content { padding: 90px 120px; position: relative; display: flex; flex-direction: column; align-items: center; }
+        .title-content { padding: 90px 120px; position: relative; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
 
         .main-title { 
             font-family: 'Playfair Display', serif; font-size: 130px; color: var(--ivory); 
@@ -166,15 +159,25 @@
         }
         .main-title span { color: var(--gold); text-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
         
-        .speaker-info { font-size: 35px; color: rgba(255,255,255,0.9); letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 2px 10px #000; margin-bottom: 50px; }
+        .speaker-info { font-size: 35px; color: rgba(255,255,255,0.9); letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 2px 10px #000; margin-bottom: 60px; }
         .speaker-name { font-family: 'Playfair Display', serif; font-size: 85px; color: var(--ivory); margin-top: 15px; font-weight: 700; text-shadow: 0 10px 30px rgba(0,0,0,0.9); }
+
+        .start-btn {
+            background: var(--gold); border: none; color: #000;
+            padding: 25px 70px; font-size: 35px; border-radius: 50px; cursor: pointer; font-weight: 800;
+            transition: all 0.3s ease; font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase; letter-spacing: 3px;
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+            pointer-events: auto; /* Pwede ma-click */
+        }
+        .start-btn:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(212,175,55,0.6); }
 
         /* STAIRCASE VIEW */
         #staircase-view { position: absolute; inset: 0; z-index: 20; opacity: 1; visibility: visible; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
         #staircase-view.hidden { opacity: 0; visibility: hidden; transform: scale(1.5); pointer-events: none; }
 
         .step-block {
-            position: absolute; width: 380px; height: 130px; 
+            position: absolute; width: 400px; height: 140px; 
             display: flex; align-items: center; padding: 0 30px; cursor: pointer;
             z-index: 25; transition: all 0.4s ease;
         }
@@ -188,9 +191,8 @@
             z-index: 30;
         }
 
-        .step-num { font-family: 'Playfair Display', serif; font-size: 70px; color: var(--gold); font-weight: 700; margin-right: 25px; text-shadow: 0 5px 15px rgba(0,0,0,0.8); }
-        
-        .step-title { font-size: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; line-height: 1.2; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+        .step-num { font-family: 'Playfair Display', serif; font-size: 75px; color: var(--gold); font-weight: 700; margin-right: 25px; text-shadow: 0 5px 15px rgba(0,0,0,0.8); }
+        .step-title { font-size: 28px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; line-height: 1.2; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
 
         .s1 { bottom: 10%; left: 5%; }
         .s2 { bottom: 26%; left: 16%; }
@@ -202,50 +204,41 @@
         #content-view {
             position: absolute; inset: 0; z-index: 50; display: flex; justify-content: center; align-items: center;
             opacity: 0; visibility: hidden; transform: scale(0.9); transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); 
-            background: rgba(0,0,0,0.2); cursor: pointer; /* Cursor pointer kay pwede i-tap bisan asa */
+            background: rgba(0,0,0,0.3); cursor: pointer; /* I-tap bisan asa mo-next */
         }
         #content-view.active { opacity: 1; visibility: visible; transform: scale(1); }
 
         .glass-content {
-            width: 1500px; min-height: 750px; 
+            width: 1550px; min-height: 780px; 
             padding: 70px 100px;
             display: flex; flex-direction: column; justify-content: center; position: relative;
-            cursor: default; /* Ibalik sa normal ang cursor sa sulod */
+            pointer-events: auto; /* Dili mo-agi ang click sa luyo */
         }
 
-        .step-label { font-size: 30px; color: var(--gold); letter-spacing: 8px; font-weight: 700; text-transform: uppercase; margin-bottom: 20px; display: block; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
-        .content-title { font-family: 'Playfair Display', serif; font-size: 85px; color: var(--ivory); margin-bottom: 30px; line-height: 1.2; text-shadow: 0 5px 15px rgba(0,0,0,0.6); }
+        .step-label { font-size: 32px; color: var(--gold); letter-spacing: 8px; font-weight: 700; text-transform: uppercase; margin-bottom: 20px; display: block; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+        .content-title { font-family: 'Playfair Display', serif; font-size: 90px; color: var(--ivory); margin-bottom: 30px; line-height: 1.2; text-shadow: 0 5px 15px rgba(0,0,0,0.6); }
         
         .verse-box {
-            font-family: 'Playfair Display', serif; font-size: 50px; color: var(--gold); font-style: italic;
+            font-family: 'Playfair Display', serif; font-size: 55px; color: var(--gold); font-style: italic;
             line-height: 1.4; margin-bottom: 30px; padding-left: 40px; border-left: 6px solid var(--gold);
             text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
-        .verse-ref { display: block; font-family: 'Montserrat', sans-serif; font-size: 32px; color: var(--ivory); font-style: normal; margin-top: 20px; font-weight: 600; letter-spacing: 2px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+        .verse-ref { display: block; font-family: 'Montserrat', sans-serif; font-size: 35px; color: var(--ivory); font-style: normal; margin-top: 20px; font-weight: 600; letter-spacing: 2px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
         
-        .content-text { font-size: 42px; line-height: 1.5; color: #ffffff; font-weight: 500; text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
+        .content-text { font-size: 45px; line-height: 1.5; color: #ffffff; font-weight: 500; text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
         .content-text b { color: var(--gold); }
 
         /* NAV BUTTONS */
-        .nav-buttons { position: absolute; bottom: 30px; width: 100%; left: 0; display: flex; justify-content: space-between; padding: 0 80px; z-index: 60;}
+        .nav-buttons { position: absolute; bottom: 30px; width: 100%; left: 0; display: flex; justify-content: space-between; padding: 0 80px; z-index: 60; pointer-events: none;}
         .btn {
-            background: rgba(0, 0, 0, 0.6); border: 2px solid var(--gold); color: var(--gold);
-            padding: 15px 45px; font-size: 24px; border-radius: 50px; cursor: pointer; font-weight: 700;
+            background: rgba(0, 0, 0, 0.8); border: 2px solid var(--gold); color: var(--gold);
+            padding: 20px 50px; font-size: 28px; border-radius: 50px; cursor: pointer; font-weight: 700;
             transition: all 0.3s ease; font-family: 'Montserrat', sans-serif;
             backdrop-filter: blur(10px); text-transform: uppercase; letter-spacing: 2px;
+            pointer-events: auto;
         }
         .btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 20px rgba(212,175,55,0.5); }
         .btn:disabled { opacity: 0.3; cursor: not-allowed; border-color: #555; color: #555; background: transparent; box-shadow: none; }
-
-        /* START BUTTON (Para sa Mobile ug Laptop) */
-        .start-btn {
-            background: var(--gold); border: none; color: #000;
-            padding: 20px 60px; font-size: 30px; border-radius: 50px; cursor: pointer; font-weight: 800;
-            transition: all 0.3s ease; font-family: 'Montserrat', sans-serif;
-            text-transform: uppercase; letter-spacing: 3px;
-            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
-        }
-        .start-btn:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(212,175,55,0.6); }
 
         /* ROTATE WARNING */
         #rotate-warning {
@@ -275,104 +268,114 @@
         <p>Please turn your phone horizontally (landscape) for the best viewing experience.</p>
     </div>
 
-    <div id="wrapper">
-        <div id="presentation">
-            <div class="bg-image"></div>
-            <div class="overlay"></div>
-            
-            <div class="particles">
-                <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
-                <div class="particle" style="left: 30%; animation-delay: 3s;"></div>
-                <div class="particle" style="left: 50%; animation-delay: 6s;"></div>
-                <div class="particle" style="left: 70%; animation-delay: 1s;"></div>
-                <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
-            </div>
-
-            <div class="fs-btn" onclick="toggleFullScreen()">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
-            </div>
-
-            <div class="lang-toggle">
-                <button class="lang-btn active" id="btn-ceb" onclick="setLanguage('ceb')">CEBUANO</button>
-                <button class="lang-btn" id="btn-eng" onclick="setLanguage('eng')">ENGLISH</button>
-            </div>
-
-            <!-- TITLE SLIDE -->
-            <div id="title-view">
-                <div class="title-content glass-panel">
-                    <h1 class="main-title" id="main-title-text">5 Ka Lakang Ngadto sa <br><span>Mapasalamaton nga Kasingkasing</span></h1>
-                    
-                    <div class="speaker-info">
-                        <span id="speaker-label">Guest Speaker</span>
-                        <div class="speaker-name">Ptr. Julius C. Alon</div>
-                    </div>
-                    
-                    <!-- BAG-ONG START BUTTON -->
-                    <button class="start-btn" onclick="enterStaircase()">START PRESENTATION</button>
-                </div>
-            </div>
-
-            <!-- STAIRCASE VIEW -->
-            <div id="staircase-view" class="hidden">
-                <div class="step-block glass-panel s1" onclick="openStep(1)">
-                    <div class="step-num">01</div>
-                    <div class="step-title" id="step-title-1">Pagpasalamat</div>
-                </div>
-                <div class="step-block glass-panel s2" onclick="openStep(2)">
-                    <div class="step-num">02</div>
-                    <div class="step-title" id="step-title-2">Pagtawag Kaniya</div>
-                </div>
-                <div class="step-block glass-panel s3" onclick="openStep(3)">
-                    <div class="step-num">03</div>
-                    <div class="step-title" id="step-title-3">Ipahibalo</div>
-                </div>
-                <div class="step-block glass-panel s4" onclick="openStep(4)">
-                    <div class="step-num">04</div>
-                    <div class="step-title" id="step-title-4">Pangitaa Siya</div>
-                </div>
-                <div class="step-block glass-panel s5" onclick="openStep(5)">
-                    <div class="step-num">05</div>
-                    <div class="step-title" id="step-title-5">Hinumdumi</div>
-                </div>
-            </div>
-
-            <!-- CONTENT VIEW -->
-            <div id="content-view" onclick="handleTapToNext(event)">
-                <div class="glass-content glass-panel">
-                    
-                    <div class="sub-slide" id="sub-0">
-                        <span class="step-label" id="d-label">LAKANG 01</span>
-                        <h2 class="content-title" id="d-title">Pagpasalamat sa Ginoo</h2>
-                        <div class="content-text" id="d-intro"></div>
-                    </div>
-
-                    <div class="sub-slide" id="sub-1" style="display: none;">
-                        <div class="verse-box">
-                            <span id="d-verse"></span>
-                            <span class="verse-ref" id="d-ref"></span>
-                        </div>
-                    </div>
-
-                    <div class="sub-slide" id="sub-2" style="display: none;">
-                        <span class="step-label" id="d-app-label">APLIKASYON</span>
-                        <div class="content-text" id="d-app"></div>
-                    </div>
-
-                    <div class="nav-buttons">
-                        <button class="btn" id="btn-back" onclick="closeStep(event)">BALIK SA MGA LAKANG</button>
-                        <div style="display: flex; gap: 20px;">
-                            <button class="btn" id="btn-prev" onclick="prevSubSlide(event)">PREV</button>
-                            <button class="btn" id="btn-next" onclick="nextSubSlide(event)">NEXT</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+    <div id="presentation">
+        <div class="bg-image"></div>
+        <div class="overlay"></div>
+        
+        <div class="particles">
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 3s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 6s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
         </div>
+
+        <div class="fs-btn" onclick="toggleFullScreen(event)">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+        </div>
+
+        <div class="lang-toggle">
+            <button class="lang-btn active" id="btn-ceb" onclick="setLanguage('ceb', event)">CEBUANO</button>
+            <button class="lang-btn" id="btn-eng" onclick="setLanguage('eng', event)">ENGLISH</button>
+        </div>
+
+        <!-- TITLE SLIDE -->
+        <div id="title-view" onclick="enterStaircase()">
+            <div class="title-content glass-panel">
+                <h1 class="main-title" id="main-title-text">5 Ka Lakang Ngadto sa <br><span>Mapasalamaton nga Kasingkasing</span></h1>
+                
+                <div class="speaker-info">
+                    <span id="speaker-label">Guest Speaker</span>
+                    <div class="speaker-name">Ptr. Julius C. Alon</div>
+                </div>
+                
+                <button class="start-btn">START PRESENTATION</button>
+            </div>
+        </div>
+
+        <!-- STAIRCASE VIEW -->
+        <div id="staircase-view" class="hidden">
+            <div class="step-block glass-panel s1" onclick="openStep(1, event)">
+                <div class="step-num">01</div>
+                <div class="step-title" id="step-title-1">Pagpasalamat</div>
+            </div>
+            <div class="step-block glass-panel s2" onclick="openStep(2, event)">
+                <div class="step-num">02</div>
+                <div class="step-title" id="step-title-2">Pagtawag Kaniya</div>
+            </div>
+            <div class="step-block glass-panel s3" onclick="openStep(3, event)">
+                <div class="step-num">03</div>
+                <div class="step-title" id="step-title-3">Ipahibalo</div>
+            </div>
+            <div class="step-block glass-panel s4" onclick="openStep(4, event)">
+                <div class="step-num">04</div>
+                <div class="step-title" id="step-title-4">Pangitaa Siya</div>
+            </div>
+            <div class="step-block glass-panel s5" onclick="openStep(5, event)">
+                <div class="step-num">05</div>
+                <div class="step-title" id="step-title-5">Hinumdumi</div>
+            </div>
+        </div>
+
+        <!-- CONTENT VIEW -->
+        <div id="content-view" onclick="handleTapToNext(event)">
+            <div class="glass-content glass-panel">
+                
+                <div class="sub-slide" id="sub-0">
+                    <span class="step-label" id="d-label">LAKANG 01</span>
+                    <h2 class="content-title" id="d-title">Pagpasalamat sa Ginoo</h2>
+                    <div class="content-text" id="d-intro"></div>
+                </div>
+
+                <div class="sub-slide" id="sub-1" style="display: none;">
+                    <div class="verse-box">
+                        <span id="d-verse"></span>
+                        <span class="verse-ref" id="d-ref"></span>
+                    </div>
+                </div>
+
+                <div class="sub-slide" id="sub-2" style="display: none;">
+                    <span class="step-label" id="d-app-label">APLIKASYON</span>
+                    <div class="content-text" id="d-app"></div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn" id="btn-back" onclick="closeStep(event)">BACK</button>
+                    <div style="display: flex; gap: 20px; pointer-events: none;">
+                        <button class="btn" id="btn-prev" onclick="prevSubSlide(event)">PREV</button>
+                        <button class="btn" id="btn-next" onclick="nextSubSlide(event)">NEXT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <script>
-        function toggleFullScreen() {
+        // SCALE SETUP
+        const presentation = document.getElementById('presentation');
+        function resize() {
+            const scaleX = window.innerWidth / 1920;
+            const scaleY = window.innerHeight / 1080;
+            const scale = Math.min(scaleX, scaleY);
+            presentation.style.transform = `scale(${scale})`;
+        }
+        window.addEventListener('resize', resize);
+        window.addEventListener('orientationchange', resize);
+        resize();
+
+        function toggleFullScreen(e) {
+            if(e) e.stopPropagation();
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen().catch(err => {
                     console.log(`Error attempting to enable fullscreen: ${err.message}`);
@@ -383,22 +386,6 @@
                 }
             }
         }
-
-        const presentation = document.getElementById('presentation');
-        const wrapper = document.getElementById('wrapper');
-
-        function resize() {
-            const scaleX = window.innerWidth / 1920;
-            const scaleY = window.innerHeight / 1080;
-            const scale = Math.min(scaleX, scaleY);
-            
-            presentation.style.transform = `scale(${scale})`;
-            wrapper.style.width = `${1920 * scale}px`;
-            wrapper.style.height = `${1080 * scale}px`;
-        }
-        window.addEventListener('resize', resize);
-        window.addEventListener('orientationchange', resize);
-        resize();
 
         let currentLang = 'ceb';
         let currentStep = null;
@@ -411,7 +398,7 @@
                 stepTitles: ["Pagpasalamat", "Pagtawag Kaniya", "Ipahibalo", "Pangitaa Siya", "Hinumdumi"],
                 stepLabel: "LAKANG",
                 appLabel: "APLIKASYON",
-                backBtn: "BALIK SA MGA LAKANG"
+                backBtn: "BALIK"
             },
             eng: {
                 mainTitle: "5 Steps to Have a <br><span>Thankful Heart</span>",
@@ -419,7 +406,7 @@
                 stepTitles: ["Give Thanks", "Call on Him", "Make Known", "Seek Him", "Remember"],
                 stepLabel: "STEP",
                 appLabel: "APPLICATION",
-                backBtn: "BACK TO STAIRS"
+                backBtn: "BACK"
             }
         };
 
@@ -510,7 +497,8 @@
         const staircaseView = document.getElementById('staircase-view');
         const contentView = document.getElementById('content-view');
 
-        function setLanguage(lang) {
+        function setLanguage(lang, e) {
+            if(e) e.stopPropagation();
             currentLang = lang;
             
             document.getElementById('btn-ceb').classList.remove('active');
@@ -542,12 +530,14 @@
             document.getElementById('d-app').innerHTML = data.app;
         }
 
-        function enterStaircase() {
+        function enterStaircase(e) {
+            if(e) e.stopPropagation();
             titleView.classList.add('hidden');
             setTimeout(() => { staircaseView.classList.remove('hidden'); }, 500);
         }
 
-        function openStep(stepNumber) {
+        function openStep(stepNumber, e) {
+            if(e) e.stopPropagation();
             currentStep = stepNumber;
             subSlideIndex = 0;
             updateContentData();
@@ -584,9 +574,8 @@
             if (subSlideIndex > 0) { subSlideIndex--; updateSubSlide(); } 
         }
 
-        // BAG-ONG FEATURE: Tap anywhere to go next
         function handleTapToNext(e) {
-            // Kung ang gitap kay ang background ra (dili button), adto sa sunod
+            // Kung ang gitap kay background o glass-content (dili button), adto sa sunod
             if (!e.target.closest('.btn') && !e.target.closest('.lang-toggle') && !e.target.closest('.fs-btn')) {
                 nextSubSlide(e);
             }
