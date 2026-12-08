@@ -9,15 +9,11 @@
         :root {
             --gold: #d4af37;
             --ivory: #f9f6f0;
-            --glass-bg: rgba(15, 25, 20, 0.55); /* Transparent glass effect */
+            --glass-bg: rgba(15, 25, 20, 0.55);
             --glass-border: rgba(255, 255, 255, 0.3);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             background-color: #000;
@@ -39,14 +35,11 @@
             transform-origin: center center;
         }
 
-        /* =========================================
-           BACKGROUND (Thanksgiving Basket & Sunset)
-           ========================================= */
+        /* BACKGROUND */
         .bg-image {
             position: absolute;
             inset: 0;
-            /* Direkta nga link sa usa ka nindot nga Thanksgiving background */
-            background-image: url('https://images.unsplash.com/photo-1577303935007-0d306ee638cf?q=80&w=1920&auto=format&fit=crop'); 
+            background-image: url('background.png'); /* Siguroha nga naa ni sa GitHub */
             background-size: cover;
             background-position: center;
             animation: slowZoom 30s infinite alternate linear;
@@ -57,30 +50,17 @@
             100% { transform: scale(1.05); }
         }
 
-        /* Dark Overlay para klaro ang text */
         .overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0) 100%);
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0) 100%);
             z-index: 1;
         }
 
-        /* Floating Particles */
-        .particles {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            pointer-events: none;
-        }
+        .particles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
         .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: var(--gold);
-            border-radius: 50%;
-            box-shadow: 0 0 12px 3px rgba(212, 175, 55, 0.7);
-            animation: floatUp 12s infinite linear;
-            opacity: 0;
+            position: absolute; width: 4px; height: 4px; background: var(--gold); border-radius: 50%;
+            box-shadow: 0 0 12px 3px rgba(212, 175, 55, 0.7); animation: floatUp 12s infinite linear; opacity: 0;
         }
         @keyframes floatUp {
             0% { transform: translateY(1080px) scale(0.5); opacity: 0; }
@@ -89,198 +69,90 @@
             100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
         }
 
-        /* =========================================
-           TITLE SLIDE
-           ========================================= */
+        /* TITLE VIEW */
         #title-view {
-            position: absolute;
-            inset: 0;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            transition: opacity 1s ease, transform 1s ease;
+            position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; transition: opacity 1s ease, transform 1s ease;
         }
-        #title-view.hidden {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(1.1);
-        }
+        #title-view.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
 
-        .venue { font-size: 32px; color: var(--gold); letter-spacing: 8px; margin-bottom: 20px; font-weight: 600; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
-        .main-title { font-family: 'Playfair Display', serif; font-size: 140px; color: var(--ivory); line-height: 1.1; margin-bottom: 40px; text-shadow: 0 20px 50px rgba(0,0,0,0.9); }
+        .main-title { 
+            font-family: 'Playfair Display', serif; font-size: 140px; color: var(--ivory); 
+            line-height: 1.1; margin-bottom: 40px; text-shadow: 0 20px 50px rgba(0,0,0,0.9); 
+        }
         .main-title span { color: var(--gold); }
+        
         .speaker-info { font-size: 40px; color: rgba(255,255,255,0.9); margin-top: 50px; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
         .speaker-name { font-family: 'Playfair Display', serif; font-size: 70px; color: var(--gold); margin-top: 15px; font-weight: 700; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
 
-        /* =========================================
-           STAIRCASE VIEW (Ang Hagdanan)
-           ========================================= */
-        #staircase-view {
-            position: absolute;
-            inset: 0;
-            z-index: 20;
-            opacity: 1;
-            visibility: visible;
-            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        #staircase-view.hidden {
-            opacity: 0;
-            visibility: hidden;
-            transform: scale(1.5); /* Zoom in effect sa pag-open */
-        }
+        /* STAIRCASE VIEW */
+        #staircase-view { position: absolute; inset: 0; z-index: 20; opacity: 1; visibility: visible; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+        #staircase-view.hidden { opacity: 0; visibility: hidden; transform: scale(1.5); }
 
-        /* Glass Steps */
         .step-block {
-            position: absolute;
-            width: 350px;
-            height: 130px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 2px solid var(--glass-border);
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            padding: 0 30px;
-            cursor: pointer;
-            z-index: 25;
-            transition: all 0.4s ease;
-            box-shadow: 10px 10px 30px rgba(0,0,0,0.6), inset 0 0 20px rgba(255,255,255,0.1);
+            position: absolute; width: 350px; height: 130px; background: var(--glass-bg);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 2px solid var(--glass-border);
+            border-radius: 15px; display: flex; align-items: center; padding: 0 30px; cursor: pointer;
+            z-index: 25; transition: all 0.4s ease; box-shadow: 10px 10px 30px rgba(0,0,0,0.6), inset 0 0 20px rgba(255,255,255,0.1);
         }
-
         .step-block:hover {
-            background: rgba(212, 175, 55, 0.3);
-            border-color: var(--gold);
-            transform: translateY(-10px) scale(1.05) !important;
-            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.5);
-            z-index: 30;
+            background: rgba(212, 175, 55, 0.3); border-color: var(--gold);
+            transform: translateY(-10px) scale(1.05) !important; box-shadow: 0 20px 40px rgba(212, 175, 55, 0.5); z-index: 30;
         }
 
-        .step-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 60px;
-            color: var(--gold);
-            font-weight: 700;
-            margin-right: 25px;
-            text-shadow: 0 5px 15px rgba(0,0,0,0.8);
-        }
+        .step-num { font-family: 'Playfair Display', serif; font-size: 60px; color: var(--gold); font-weight: 700; margin-right: 25px; text-shadow: 0 5px 15px rgba(0,0,0,0.8); }
+        .step-title { font-size: 26px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; line-height: 1.2; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
 
-        .step-title {
-            font-size: 26px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            line-height: 1.2;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
-        }
-
-        /* Layout sa Hagdanan (Pahagdan paingon sa tuo) */
         .s1 { bottom: 10%; left: 5%; }
         .s2 { bottom: 26%; left: 16%; }
         .s3 { bottom: 42%; left: 27%; }
         .s4 { bottom: 58%; left: 38%; }
         .s5 { bottom: 74%; left: 49%; }
 
-        /* =========================================
-           CONTENT VIEW (Zoomed in Glass Panel)
-           ========================================= */
+        /* CONTENT VIEW */
         #content-view {
-            position: absolute;
-            inset: 0;
-            z-index: 50;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            visibility: hidden;
-            transform: scale(0.8);
-            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-            background: rgba(0,0,0,0.6);
+            position: absolute; inset: 0; z-index: 50; display: flex; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transform: scale(0.8); transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); background: rgba(0,0,0,0.6);
         }
-        #content-view.active {
-            opacity: 1;
-            visibility: visible;
-            transform: scale(1);
-        }
+        #content-view.active { opacity: 1; visibility: visible; transform: scale(1); }
 
         .glass-panel {
-            width: 1500px;
-            min-height: 750px;
-            background: rgba(15, 25, 20, 0.8);
-            backdrop-filter: blur(40px);
-            -webkit-backdrop-filter: blur(40px);
-            border: 2px solid var(--glass-border);
-            border-radius: 40px;
-            padding: 80px 100px;
+            width: 1500px; min-height: 750px; background: rgba(15, 25, 20, 0.8); backdrop-filter: blur(40px);
+            border: 2px solid var(--glass-border); border-radius: 40px; padding: 80px 100px;
             box-shadow: 0 40px 100px rgba(0,0,0,0.9), inset 0 0 50px rgba(255,255,255,0.05);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            position: relative;
+            display: flex; flex-direction: column; justify-content: center; position: relative;
         }
         .glass-panel::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 3px;
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
         }
 
         .step-label { font-size: 30px; color: var(--gold); letter-spacing: 6px; font-weight: 700; text-transform: uppercase; margin-bottom: 20px; display: block; }
         .content-title { font-family: 'Playfair Display', serif; font-size: 90px; color: var(--ivory); margin-bottom: 40px; line-height: 1.2; }
-        
         .verse-box {
-            font-family: 'Playfair Display', serif;
-            font-size: 55px;
-            color: var(--gold);
-            font-style: italic;
-            line-height: 1.4;
-            margin-bottom: 30px;
-            padding-left: 40px;
-            border-left: 6px solid var(--gold);
+            font-family: 'Playfair Display', serif; font-size: 55px; color: var(--gold); font-style: italic;
+            line-height: 1.4; margin-bottom: 30px; padding-left: 40px; border-left: 6px solid var(--gold);
         }
         .verse-ref { display: block; font-family: 'Montserrat', sans-serif; font-size: 32px; color: var(--ivory); font-style: normal; margin-top: 20px; font-weight: 600; letter-spacing: 2px; }
-
         .content-text { font-size: 45px; line-height: 1.6; color: #e2e8f0; }
         .content-text b { color: var(--gold); }
 
-        /* Navigation Buttons */
-        .nav-buttons {
-            position: absolute;
-            bottom: 40px;
-            width: 100%;
-            left: 0;
-            display: flex;
-            justify-content: space-between;
-            padding: 0 100px;
-        }
+        .nav-buttons { position: absolute; bottom: 40px; width: 100%; left: 0; display: flex; justify-content: space-between; padding: 0 100px; }
         .btn {
-            background: rgba(212, 175, 55, 0.15);
-            border: 2px solid var(--gold);
-            color: var(--gold);
-            padding: 15px 40px;
-            font-size: 24px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            font-family: 'Montserrat', sans-serif;
+            background: rgba(212, 175, 55, 0.15); border: 2px solid var(--gold); color: var(--gold);
+            padding: 15px 40px; font-size: 24px; border-radius: 50px; cursor: pointer; font-weight: 600;
+            transition: all 0.3s ease; font-family: 'Montserrat', sans-serif;
         }
         .btn:hover { background: var(--gold); color: #000; }
         .btn:disabled { opacity: 0.3; cursor: not-allowed; border-color: gray; color: gray; background: transparent; }
-
     </style>
 </head>
 <body>
 
     <div id="presentation">
-        <!-- Background Image & Overlays -->
         <div class="bg-image"></div>
         <div class="overlay"></div>
         
-        <!-- Particles -->
         <div class="particles">
             <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
             <div class="particle" style="left: 30%; animation-delay: 3s;"></div>
@@ -289,11 +161,8 @@
             <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
         </div>
 
-        <!-- 1. TITLE SLIDE -->
+        <!-- TITLE SLIDE (Wala nay venue) -->
         <div id="title-view">
-            <!-- PWEDE NIMO ILISAN ANG VENUE DIRI -->
-            <div class="venue">[ILISI NI SA VENUE/LUGAR]</div>
-            
             <h1 class="main-title">5 Steps to Have a <br><span>Thankful Heart</span></h1>
             <div class="speaker-info">
                 Guest Speaker
@@ -304,7 +173,6 @@
             </div>
         </div>
 
-        <!-- 2. STAIRCASE VIEW (Ang Hagdanan) -->
         <div id="staircase-view" class="hidden">
             <div class="step-block s1" onclick="openStep(1)">
                 <div class="step-num">01</div>
@@ -328,18 +196,15 @@
             </div>
         </div>
 
-        <!-- 3. CONTENT VIEW (Zoomed in Glass Panel) -->
         <div id="content-view">
             <div class="glass-panel">
                 
-                <!-- Sub-slide 0: Title & Intro -->
                 <div class="sub-slide" id="sub-0">
                     <span class="step-label" id="d-label">STEP 01</span>
                     <h2 class="content-title" id="d-title">Give Thanks to the Lord</h2>
                     <div class="content-text" id="d-intro">Ang pagpasalamat usa ka <b>act of worship</b>, dili lang feeling. Sugdi ang imong adlaw pinaagi sa specific nga 'thank you' sa Dios.</div>
                 </div>
 
-                <!-- Sub-slide 1: KJV Verse -->
                 <div class="sub-slide" id="sub-1" style="display: none;">
                     <div class="verse-box">
                         <span id="d-verse"></span>
@@ -347,13 +212,11 @@
                     </div>
                 </div>
 
-                <!-- Sub-slide 2: Application -->
                 <div class="sub-slide" id="sub-2" style="display: none;">
                     <span class="step-label">Application</span>
                     <div class="content-text" id="d-app"></div>
                 </div>
 
-                <!-- Navigation Buttons inside panel -->
                 <div class="nav-buttons">
                     <button class="btn" onclick="closeStep()">BACK TO STAIRS</button>
                     <div style="display: flex; gap: 20px;">
@@ -367,7 +230,6 @@
     </div>
 
     <script>
-        // Auto-scale sa screen (1920x1080)
         const presentation = document.getElementById('presentation');
         function resize() {
             const scaleX = window.innerWidth / 1920;
@@ -377,7 +239,6 @@
         window.addEventListener('resize', resize);
         resize();
 
-        // Data sa Mensahe (KJV Verses + Cebuano Explanations)
         const stepData = {
             1: {
                 title: "Give Thanks to the Lord",
@@ -416,7 +277,6 @@
             }
         };
 
-        // Variables
         const titleView = document.getElementById('title-view');
         const staircaseView = document.getElementById('staircase-view');
         const contentView = document.getElementById('content-view');
@@ -424,12 +284,9 @@
         let currentStep = null;
         let subSlideIndex = 0;
 
-        // Functions
         function enterStaircase() {
             titleView.classList.add('hidden');
-            setTimeout(() => {
-                staircaseView.classList.remove('hidden');
-            }, 500);
+            setTimeout(() => { staircaseView.classList.remove('hidden'); }, 500);
         }
 
         function openStep(stepNumber) {
@@ -437,7 +294,6 @@
             subSlideIndex = 0;
             const data = stepData[stepNumber];
 
-            // Populate Data
             document.getElementById('d-label').innerText = `STEP 0${stepNumber}`;
             document.getElementById('d-title').innerText = data.title;
             document.getElementById('d-intro').innerHTML = data.intro;
@@ -445,60 +301,36 @@
             document.getElementById('d-ref').innerText = data.ref;
             document.getElementById('d-app').innerHTML = data.app;
 
-            // Show content view, hide stairs (Zoom In)
             staircaseView.classList.add('hidden');
             contentView.classList.add('active');
-            
             updateSubSlide();
         }
 
         function closeStep() {
-            // Zoom Out
             contentView.classList.remove('active');
-            setTimeout(() => {
-                staircaseView.classList.remove('hidden');
-            }, 300);
+            setTimeout(() => { staircaseView.classList.remove('hidden'); }, 300);
         }
 
         function updateSubSlide() {
-            // Hide all sub-slides
             document.getElementById('sub-0').style.display = 'none';
             document.getElementById('sub-1').style.display = 'none';
             document.getElementById('sub-2').style.display = 'none';
-            
-            // Show current sub-slide
             document.getElementById(`sub-${subSlideIndex}`).style.display = 'block';
 
-            // Button disable logic
             document.getElementById('btn-prev').disabled = (subSlideIndex === 0);
             document.getElementById('btn-next').disabled = (subSlideIndex === 2);
         }
 
-        function nextSubSlide() {
-            if (subSlideIndex < 2) {
-                subSlideIndex++;
-                updateSubSlide();
-            }
-        }
+        function nextSubSlide() { if (subSlideIndex < 2) { subSlideIndex++; updateSubSlide(); } }
+        function prevSubSlide() { if (subSlideIndex > 0) { subSlideIndex--; updateSubSlide(); } }
 
-        function prevSubSlide() {
-            if (subSlideIndex > 0) {
-                subSlideIndex--;
-                updateSubSlide();
-            }
-        }
-
-        // Keyboard Navigation
         document.addEventListener('keydown', (e) => {
-            // Title to Stairs
             if (!titleView.classList.contains('hidden') && (e.key === ' ' || e.key === 'ArrowRight')) {
                 enterStaircase();
             }
-            // Stairs to Content
             else if (!staircaseView.classList.contains('hidden') && e.key >= '1' && e.key <= '5') {
                 openStep(parseInt(e.key));
             }
-            // Content Navigation
             else if (contentView.classList.contains('active')) {
                 if (e.key === 'Escape') closeStep();
                 if (e.key === 'ArrowRight' || e.key === ' ') nextSubSlide();
