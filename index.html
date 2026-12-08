@@ -9,8 +9,8 @@
         :root {
             --gold: #d4af37;
             --ivory: #f9f6f0;
-            --glass-bg: rgba(15, 25, 20, 0.55);
-            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-bg: rgba(15, 25, 20, 0.5); /* 50% Transparency */
+            --glass-border: rgba(255, 255, 255, 0.2); /* Subtle white border */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -50,10 +50,11 @@
             100% { transform: scale(1.05); }
         }
 
+        /* GIPAHUPAY ANG OVERLAY ARON MAKITA ANG BACKGROUND */
         .overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.4) 100%);
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
             z-index: 1;
         }
 
@@ -69,7 +70,7 @@
             100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
         }
 
-        /* TITLE VIEW */
+        /* TITLE VIEW - TRUE GLASS EFFECT */
         #title-view {
             position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column;
             justify-content: center; align-items: center; text-align: center; transition: opacity 1s ease, transform 1s ease;
@@ -77,13 +78,13 @@
         #title-view.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
 
         .title-content {
-            background: rgba(10, 15, 10, 0.65);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
+            background: rgba(15, 25, 20, 0.5); /* 50% transparent glass */
+            backdrop-filter: blur(12px); /* Gipaubos ang blur */
+            -webkit-backdrop-filter: blur(12px);
             padding: 70px 120px;
-            border-radius: 40px;
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Glass border */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.05); /* Glass reflection */
         }
 
         .main-title { 
@@ -101,9 +102,9 @@
 
         .step-block {
             position: absolute; width: 350px; height: 130px; background: var(--glass-bg);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 2px solid var(--glass-border);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid var(--glass-border);
             border-radius: 15px; display: flex; align-items: center; padding: 0 30px; cursor: pointer;
-            z-index: 25; transition: all 0.4s ease; box-shadow: 10px 10px 30px rgba(0,0,0,0.6), inset 0 0 20px rgba(255,255,255,0.1);
+            z-index: 25; transition: all 0.4s ease; box-shadow: 10px 10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.1);
         }
         .step-block:hover {
             background: rgba(212, 175, 55, 0.3); border-color: var(--gold);
@@ -119,26 +120,32 @@
         .s4 { bottom: 58%; left: 38%; }
         .s5 { bottom: 74%; left: 49%; }
 
-        /* CONTENT VIEW */
+        /* CONTENT VIEW - TRUE GLASS EFFECT */
         #content-view {
             position: absolute; inset: 0; z-index: 50; display: flex; justify-content: center; align-items: center;
-            opacity: 0; visibility: hidden; transform: scale(0.8); transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); background: rgba(0,0,0,0.7);
+            opacity: 0; visibility: hidden; transform: scale(0.8); transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); background: rgba(0,0,0,0.3); /* Light dim background */
         }
         #content-view.active { opacity: 1; visibility: visible; transform: scale(1); }
 
         .glass-panel {
-            width: 1500px; min-height: 750px; background: rgba(15, 25, 20, 0.85); backdrop-filter: blur(40px);
-            border: 2px solid var(--glass-border); border-radius: 40px; padding: 80px 100px;
-            box-shadow: 0 40px 100px rgba(0,0,0,0.9), inset 0 0 50px rgba(255,255,255,0.05);
+            width: 1500px; min-height: 750px; 
+            background: rgba(15, 25, 20, 0.5); /* 50% transparent glass */
+            backdrop-filter: blur(15px); /* Gipaubos ang blur */
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px; 
+            padding: 60px 100px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 30px rgba(255,255,255,0.05);
             display: flex; flex-direction: column; justify-content: center; position: relative;
         }
+        
         .glass-panel::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
         }
 
         .step-label { font-size: 30px; color: var(--gold); letter-spacing: 6px; font-weight: 700; text-transform: uppercase; margin-bottom: 20px; display: block; }
-        .content-title { font-family: 'Playfair Display', serif; font-size: 90px; color: var(--ivory); margin-bottom: 40px; line-height: 1.2; }
+        .content-title { font-family: 'Playfair Display', serif; font-size: 90px; color: var(--ivory); margin-bottom: 30px; line-height: 1.2; }
         
         .verse-box {
             font-family: 'Playfair Display', serif; font-size: 55px; color: var(--gold); font-style: italic;
@@ -147,7 +154,7 @@
         .verse-ref { display: block; font-family: 'Montserrat', sans-serif; font-size: 32px; color: var(--ivory); font-style: normal; margin-top: 20px; font-weight: 600; letter-spacing: 2px; }
         
         /* MAIN CEBUANO TEXT */
-        .content-text { font-size: 42px; line-height: 1.5; color: #e2e8f0; font-weight: 500; }
+        .content-text { font-size: 42px; line-height: 1.5; color: #e2e8f0; font-weight: 500; padding-bottom: 30px; }
         .content-text b { color: var(--gold); }
 
         /* GAMAY NGA ENGLISH TRANSLATION (SUBTITLE STYLE) */
@@ -159,16 +166,17 @@
             font-style: italic; 
             font-weight: 400; 
             margin-top: 15px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255,255,255,0.15);
             padding-top: 15px;
         }
-        .eng-text b { color: rgba(212, 175, 55, 0.8); }
+        .eng-text b { color: rgba(212, 175, 55, 0.9); }
 
-        .nav-buttons { position: absolute; bottom: 40px; width: 100%; left: 0; display: flex; justify-content: space-between; padding: 0 100px; }
+        .nav-buttons { position: absolute; bottom: 30px; width: 100%; left: 0; display: flex; justify-content: space-between; padding: 0 80px; }
         .btn {
-            background: rgba(212, 175, 55, 0.15); border: 2px solid var(--gold); color: var(--gold);
+            background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold); color: var(--gold);
             padding: 15px 40px; font-size: 24px; border-radius: 50px; cursor: pointer; font-weight: 600;
             transition: all 0.3s ease; font-family: 'Montserrat', sans-serif;
+            backdrop-filter: blur(5px);
         }
         .btn:hover { background: var(--gold); color: #000; }
         .btn:disabled { opacity: 0.3; cursor: not-allowed; border-color: gray; color: gray; background: transparent; }
@@ -195,7 +203,7 @@
                     Guest Speaker
                     <div class="speaker-name">Ptr. Julius C. Alon</div>
                 </div>
-                <div style="margin-top: 50px; color: rgba(255,255,255,0.7); font-size: 24px;">
+                <div style="margin-top: 40px; color: rgba(255,255,255,0.7); font-size: 24px;">
                     Press <b>SPACE</b> to Begin
                 </div>
             </div>
@@ -231,9 +239,7 @@
                     <span class="step-label" id="d-label">STEP 01</span>
                     <h2 class="content-title" id="d-title">Give Thanks to the Lord</h2>
                     <div class="content-text" id="d-intro">
-                        <!-- Cebuano main text -->
                         <div id="d-intro-ceb"></div>
-                        <!-- English translation -->
                         <div class="eng-text" id="d-intro-eng"></div>
                     </div>
                 </div>
@@ -248,9 +254,7 @@
                 <div class="sub-slide" id="sub-2" style="display: none;">
                     <span class="step-label">Application</span>
                     <div class="content-text">
-                        <!-- Cebuano main text -->
                         <div id="d-app-ceb"></div>
-                        <!-- English translation -->
                         <div class="eng-text" id="d-app-eng"></div>
                     </div>
                 </div>
@@ -345,15 +349,12 @@
             document.getElementById('d-label').innerText = `STEP 0${stepNumber}`;
             document.getElementById('d-title').innerText = data.title;
             
-            // Cebuano & English para sa Intro
             document.getElementById('d-intro-ceb').innerHTML = data.introCeb;
             document.getElementById('d-intro-eng').innerHTML = data.introEng;
             
-            // KJV Verse
             document.getElementById('d-verse').innerText = data.verse;
             document.getElementById('d-ref').innerText = data.ref;
             
-            // Cebuano & English para sa Application
             document.getElementById('d-app-ceb').innerHTML = data.appCeb;
             document.getElementById('d-app-eng').innerHTML = data.appEng;
 
