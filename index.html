@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>5 Steps to Have a Thankful Heart</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -14,23 +14,36 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background-color: #000;
+            background-color: #051008; /* Deep green background */
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            width: 100vw;
             font-family: 'Montserrat', sans-serif;
             color: var(--ivory);
+            /* Prevent scrolling and zooming on mobile */
+            touch-action: manipulation; 
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* Wrapper to fix mobile touch offset issues */
+        #wrapper {
+            position: relative;
+            overflow: hidden;
         }
 
         #presentation {
             width: 1920px;
             height: 1080px;
-            position: relative;
+            position: absolute;
+            top: 0;
+            left: 0;
             overflow: hidden;
             background-color: #051008;
-            transform-origin: center center;
+            transform-origin: top left;
         }
 
         /* BACKGROUND */
@@ -66,6 +79,29 @@
             80% { opacity: 1; }
             100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
         }
+
+        /* FULLSCREEN BUTTON (Para sa Cellphone ug Laptop) */
+        .fs-btn {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            z-index: 100;
+            background: rgba(15, 25, 20, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            color: var(--gold);
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        .fs-btn:hover { background: rgba(212, 175, 55, 0.2); }
 
         /* LANGUAGE TOGGLE BUTTONS */
         .lang-toggle {
@@ -198,109 +234,180 @@
         }
         .btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 20px rgba(212,175,55,0.5); }
         .btn:disabled { opacity: 0.3; cursor: not-allowed; border-color: #555; color: #555; background: transparent; box-shadow: none; }
+
+        /* =========================================
+           MOBILE PORTRAIT WARNING
+           ========================================= */
+        #rotate-warning {
+            position: fixed;
+            inset: 0;
+            background: #051008;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--gold);
+            padding: 30px;
+        }
+        #rotate-warning i { font-size: 80px; margin-bottom: 20px; animation: rotatePhone 2s infinite ease-in-out;}
+        #rotate-warning h2 { font-family: 'Playfair Display', serif; font-size: 40px; margin-bottom: 10px; color: var(--ivory);}
+        #rotate-warning p { font-size: 20px; color: rgba(255,255,255,0.7); }
+
+        @keyframes rotatePhone {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(-90deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Ipakita ang warning kung cellphone ug portrait */
+        @media (max-width: 1024px) and (orientation: portrait) {
+            #rotate-warning {
+                display: flex;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div id="presentation">
-        <div class="bg-image"></div>
-        <div class="overlay"></div>
-        
-        <div class="particles">
-            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
-            <div class="particle" style="left: 30%; animation-delay: 3s;"></div>
-            <div class="particle" style="left: 50%; animation-delay: 6s;"></div>
-            <div class="particle" style="left: 70%; animation-delay: 1s;"></div>
-            <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
-        </div>
+    <!-- ROTATE WARNING (Para sa Cellphone) -->
+    <div id="rotate-warning">
+        <i>📱</i>
+        <h2>Rotate Your Phone</h2>
+        <p>Please turn your phone horizontally (landscape) for the best viewing experience.</p>
+    </div>
 
-        <!-- LANGUAGE TOGGLE -->
-        <div class="lang-toggle">
-            <button class="lang-btn active" id="btn-ceb" onclick="setLanguage('ceb')">CEBUANO</button>
-            <button class="lang-btn" id="btn-eng" onclick="setLanguage('eng')">ENGLISH</button>
-        </div>
+    <div id="wrapper">
+        <div id="presentation">
+            <div class="bg-image"></div>
+            <div class="overlay"></div>
+            
+            <div class="particles">
+                <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+                <div class="particle" style="left: 30%; animation-delay: 3s;"></div>
+                <div class="particle" style="left: 50%; animation-delay: 6s;"></div>
+                <div class="particle" style="left: 70%; animation-delay: 1s;"></div>
+                <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
+            </div>
 
-        <!-- TITLE SLIDE -->
-        <div id="title-view">
-            <div class="title-content glass-panel">
-                <h1 class="main-title" id="main-title-text">5 Ka Lakang Ngadto sa <br><span>Mapasalamaton nga Kasingkasing</span></h1>
-                
-                <div class="speaker-info">
-                    <span id="speaker-label">Guest Speaker</span>
-                    <div class="speaker-name">Ptr. Julius C. Alon</div>
-                </div>
-                <div style="margin-top: 50px; color: rgba(255,255,255,0.5); font-size: 22px; letter-spacing: 2px;">
-                    <span id="press-space-text">Press <b>SPACE</b> aron Magsugod</span>
-                </div>
+            <!-- FULLSCREEN BUTTON -->
+            <div class="fs-btn" onclick="toggleFullScreen()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
             </div>
-        </div>
 
-        <!-- STAIRCASE VIEW -->
-        <div id="staircase-view" class="hidden">
-            <div class="step-block glass-panel s1" onclick="openStep(1)">
-                <div class="step-num">01</div>
-                <div class="step-title" id="step-title-1">Pagpasalamat</div>
+            <!-- LANGUAGE TOGGLE -->
+            <div class="lang-toggle">
+                <button class="lang-btn active" id="btn-ceb" onclick="setLanguage('ceb')">CEBUANO</button>
+                <button class="lang-btn" id="btn-eng" onclick="setLanguage('eng')">ENGLISH</button>
             </div>
-            <div class="step-block glass-panel s2" onclick="openStep(2)">
-                <div class="step-num">02</div>
-                <div class="step-title" id="step-title-2">Pagtawag Kaniya</div>
-            </div>
-            <div class="step-block glass-panel s3" onclick="openStep(3)">
-                <div class="step-num">03</div>
-                <div class="step-title" id="step-title-3">Ipahibalo</div>
-            </div>
-            <div class="step-block glass-panel s4" onclick="openStep(4)">
-                <div class="step-num">04</div>
-                <div class="step-title" id="step-title-4">Pangitaa Siya</div>
-            </div>
-            <div class="step-block glass-panel s5" onclick="openStep(5)">
-                <div class="step-num">05</div>
-                <div class="step-title" id="step-title-5">Hinumdumi</div>
-            </div>
-        </div>
 
-        <!-- CONTENT VIEW -->
-        <div id="content-view">
-            <div class="glass-content glass-panel">
-                
-                <div class="sub-slide" id="sub-0">
-                    <span class="step-label" id="d-label">LAKANG 01</span>
-                    <h2 class="content-title" id="d-title">Pagpasalamat sa Ginoo</h2>
-                    <div class="content-text" id="d-intro"></div>
-                </div>
-
-                <div class="sub-slide" id="sub-1" style="display: none;">
-                    <div class="verse-box">
-                        <span id="d-verse"></span>
-                        <span class="verse-ref" id="d-ref"></span>
+            <!-- TITLE SLIDE -->
+            <div id="title-view">
+                <div class="title-content glass-panel">
+                    <h1 class="main-title" id="main-title-text">5 Ka Lakang Ngadto sa <br><span>Mapasalamaton nga Kasingkasing</span></h1>
+                    
+                    <div class="speaker-info">
+                        <span id="speaker-label">Guest Speaker</span>
+                        <div class="speaker-name">Ptr. Julius C. Alon</div>
                     </div>
-                </div>
-
-                <div class="sub-slide" id="sub-2" style="display: none;">
-                    <span class="step-label" id="d-app-label">APLIKASYON</span>
-                    <div class="content-text" id="d-app"></div>
-                </div>
-
-                <div class="nav-buttons">
-                    <button class="btn" id="btn-back" onclick="closeStep()">BALIK SA MGA LAKANG</button>
-                    <div style="display: flex; gap: 20px;">
-                        <button class="btn" id="btn-prev" onclick="prevSubSlide()">PREV</button>
-                        <button class="btn" id="btn-next" onclick="nextSubSlide()">NEXT</button>
+                    <div style="margin-top: 50px; color: rgba(255,255,255,0.5); font-size: 22px; letter-spacing: 2px;">
+                        <span id="press-space-text">Press <b>SPACE</b> aron Magsugod</span>
                     </div>
                 </div>
             </div>
-        </div>
 
+            <!-- STAIRCASE VIEW -->
+            <div id="staircase-view" class="hidden">
+                <div class="step-block glass-panel s1" onclick="openStep(1)">
+                    <div class="step-num">01</div>
+                    <div class="step-title" id="step-title-1">Pagpasalamat</div>
+                </div>
+                <div class="step-block glass-panel s2" onclick="openStep(2)">
+                    <div class="step-num">02</div>
+                    <div class="step-title" id="step-title-2">Pagtawag Kaniya</div>
+                </div>
+                <div class="step-block glass-panel s3" onclick="openStep(3)">
+                    <div class="step-num">03</div>
+                    <div class="step-title" id="step-title-3">Ipahibalo</div>
+                </div>
+                <div class="step-block glass-panel s4" onclick="openStep(4)">
+                    <div class="step-num">04</div>
+                    <div class="step-title" id="step-title-4">Pangitaa Siya</div>
+                </div>
+                <div class="step-block glass-panel s5" onclick="openStep(5)">
+                    <div class="step-num">05</div>
+                    <div class="step-title" id="step-title-5">Hinumdumi</div>
+                </div>
+            </div>
+
+            <!-- CONTENT VIEW -->
+            <div id="content-view">
+                <div class="glass-content glass-panel">
+                    
+                    <div class="sub-slide" id="sub-0">
+                        <span class="step-label" id="d-label">LAKANG 01</span>
+                        <h2 class="content-title" id="d-title">Pagpasalamat sa Ginoo</h2>
+                        <div class="content-text" id="d-intro"></div>
+                    </div>
+
+                    <div class="sub-slide" id="sub-1" style="display: none;">
+                        <div class="verse-box">
+                            <span id="d-verse"></span>
+                            <span class="verse-ref" id="d-ref"></span>
+                        </div>
+                    </div>
+
+                    <div class="sub-slide" id="sub-2" style="display: none;">
+                        <span class="step-label" id="d-app-label">APLIKASYON</span>
+                        <div class="content-text" id="d-app"></div>
+                    </div>
+
+                    <div class="nav-buttons">
+                        <button class="btn" id="btn-back" onclick="closeStep()">BALIK SA MGA LAKANG</button>
+                        <div style="display: flex; gap: 20px;">
+                            <button class="btn" id="btn-prev" onclick="prevSubSlide()">PREV</button>
+                            <button class="btn" id="btn-next" onclick="nextSubSlide()">NEXT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
 
     <script>
+        // FULLSCREEN TOGGLE FUNCTION
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // AUTO SCALE TO FIT SCREEN (Laptop or Cellphone Landscape)
         const presentation = document.getElementById('presentation');
+        const wrapper = document.getElementById('wrapper');
+
         function resize() {
             const scaleX = window.innerWidth / 1920;
             const scaleY = window.innerHeight / 1080;
-            presentation.style.transform = `scale(${Math.min(scaleX, scaleY)})`;
+            const scale = Math.min(scaleX, scaleY);
+            
+            // I-scale ang presentation
+            presentation.style.transform = `scale(${scale})`;
+            
+            // I-adjust ang wrapper aron dili mawala ang touch area sa cellphone
+            wrapper.style.width = `${1920 * scale}px`;
+            wrapper.style.height = `${1080 * scale}px`;
         }
         window.addEventListener('resize', resize);
+        window.addEventListener('orientationchange', resize);
         resize();
 
         // LANGUAGE STATE
