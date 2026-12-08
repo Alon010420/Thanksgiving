@@ -39,7 +39,7 @@
         .bg-image {
             position: absolute;
             inset: 0;
-            background-image: url('background.png'); /* Siguroha nga naa ni sa GitHub */
+            background-image: url('background.png');
             background-size: cover;
             background-position: center;
             animation: slowZoom 30s infinite alternate linear;
@@ -53,7 +53,7 @@
         .overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0) 100%);
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.4) 100%);
             z-index: 1;
         }
 
@@ -76,14 +76,24 @@
         }
         #title-view.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
 
+        .title-content {
+            background: rgba(10, 15, 10, 0.65);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 70px 120px;
+            border-radius: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
         .main-title { 
-            font-family: 'Playfair Display', serif; font-size: 140px; color: var(--ivory); 
-            line-height: 1.1; margin-bottom: 40px; text-shadow: 0 20px 50px rgba(0,0,0,0.9); 
+            font-family: 'Playfair Display', serif; font-size: 130px; color: var(--ivory); 
+            line-height: 1.1; margin-bottom: 30px; text-shadow: 0 10px 30px rgba(0,0,0,0.9); 
         }
         .main-title span { color: var(--gold); }
         
-        .speaker-info { font-size: 40px; color: rgba(255,255,255,0.9); margin-top: 50px; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
-        .speaker-name { font-family: 'Playfair Display', serif; font-size: 70px; color: var(--gold); margin-top: 15px; font-weight: 700; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .speaker-info { font-size: 35px; color: rgba(255,255,255,0.9); margin-top: 30px; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
+        .speaker-name { font-family: 'Playfair Display', serif; font-size: 75px; color: var(--gold); margin-top: 15px; font-weight: 700; text-shadow: 0 10px 30px rgba(0,0,0,0.9); }
 
         /* STAIRCASE VIEW */
         #staircase-view { position: absolute; inset: 0; z-index: 20; opacity: 1; visibility: visible; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
@@ -112,12 +122,12 @@
         /* CONTENT VIEW */
         #content-view {
             position: absolute; inset: 0; z-index: 50; display: flex; justify-content: center; align-items: center;
-            opacity: 0; visibility: hidden; transform: scale(0.8); transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); background: rgba(0,0,0,0.6);
+            opacity: 0; visibility: hidden; transform: scale(0.8); transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); background: rgba(0,0,0,0.7);
         }
         #content-view.active { opacity: 1; visibility: visible; transform: scale(1); }
 
         .glass-panel {
-            width: 1500px; min-height: 750px; background: rgba(15, 25, 20, 0.8); backdrop-filter: blur(40px);
+            width: 1500px; min-height: 750px; background: rgba(15, 25, 20, 0.85); backdrop-filter: blur(40px);
             border: 2px solid var(--glass-border); border-radius: 40px; padding: 80px 100px;
             box-shadow: 0 40px 100px rgba(0,0,0,0.9), inset 0 0 50px rgba(255,255,255,0.05);
             display: flex; flex-direction: column; justify-content: center; position: relative;
@@ -129,13 +139,30 @@
 
         .step-label { font-size: 30px; color: var(--gold); letter-spacing: 6px; font-weight: 700; text-transform: uppercase; margin-bottom: 20px; display: block; }
         .content-title { font-family: 'Playfair Display', serif; font-size: 90px; color: var(--ivory); margin-bottom: 40px; line-height: 1.2; }
+        
         .verse-box {
             font-family: 'Playfair Display', serif; font-size: 55px; color: var(--gold); font-style: italic;
             line-height: 1.4; margin-bottom: 30px; padding-left: 40px; border-left: 6px solid var(--gold);
         }
         .verse-ref { display: block; font-family: 'Montserrat', sans-serif; font-size: 32px; color: var(--ivory); font-style: normal; margin-top: 20px; font-weight: 600; letter-spacing: 2px; }
-        .content-text { font-size: 45px; line-height: 1.6; color: #e2e8f0; }
+        
+        /* MAIN CEBUANO TEXT */
+        .content-text { font-size: 42px; line-height: 1.5; color: #e2e8f0; font-weight: 500; }
         .content-text b { color: var(--gold); }
+
+        /* GAMAY NGA ENGLISH TRANSLATION (SUBTITLE STYLE) */
+        .eng-text { 
+            display: block; 
+            font-size: 28px; 
+            line-height: 1.4; 
+            color: #a0aec0; 
+            font-style: italic; 
+            font-weight: 400; 
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+        .eng-text b { color: rgba(212, 175, 55, 0.8); }
 
         .nav-buttons { position: absolute; bottom: 40px; width: 100%; left: 0; display: flex; justify-content: space-between; padding: 0 100px; }
         .btn {
@@ -161,15 +188,16 @@
             <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
         </div>
 
-        <!-- TITLE SLIDE (Wala nay venue) -->
         <div id="title-view">
-            <h1 class="main-title">5 Steps to Have a <br><span>Thankful Heart</span></h1>
-            <div class="speaker-info">
-                Guest Speaker
-                <div class="speaker-name">Ptr. Julius C. Alon</div>
-            </div>
-            <div style="margin-top: 60px; color: rgba(255,255,255,0.8); font-size: 24px; text-shadow: 0 2px 5px #000;">
-                Press <b>SPACE</b> to Begin
+            <div class="title-content">
+                <h1 class="main-title">5 Steps to Have a <br><span>Thankful Heart</span></h1>
+                <div class="speaker-info">
+                    Guest Speaker
+                    <div class="speaker-name">Ptr. Julius C. Alon</div>
+                </div>
+                <div style="margin-top: 50px; color: rgba(255,255,255,0.7); font-size: 24px;">
+                    Press <b>SPACE</b> to Begin
+                </div>
             </div>
         </div>
 
@@ -202,7 +230,12 @@
                 <div class="sub-slide" id="sub-0">
                     <span class="step-label" id="d-label">STEP 01</span>
                     <h2 class="content-title" id="d-title">Give Thanks to the Lord</h2>
-                    <div class="content-text" id="d-intro">Ang pagpasalamat usa ka <b>act of worship</b>, dili lang feeling. Sugdi ang imong adlaw pinaagi sa specific nga 'thank you' sa Dios.</div>
+                    <div class="content-text" id="d-intro">
+                        <!-- Cebuano main text -->
+                        <div id="d-intro-ceb"></div>
+                        <!-- English translation -->
+                        <div class="eng-text" id="d-intro-eng"></div>
+                    </div>
                 </div>
 
                 <div class="sub-slide" id="sub-1" style="display: none;">
@@ -214,7 +247,12 @@
 
                 <div class="sub-slide" id="sub-2" style="display: none;">
                     <span class="step-label">Application</span>
-                    <div class="content-text" id="d-app"></div>
+                    <div class="content-text">
+                        <!-- Cebuano main text -->
+                        <div id="d-app-ceb"></div>
+                        <!-- English translation -->
+                        <div class="eng-text" id="d-app-eng"></div>
+                    </div>
                 </div>
 
                 <div class="nav-buttons">
@@ -242,38 +280,48 @@
         const stepData = {
             1: {
                 title: "Give Thanks to the Lord",
-                intro: "Ang pagpasalamat usa ka <b>act of worship</b>, dili lang feeling. Sugdi ang imong adlaw pinaagi sa specific nga 'thank you' sa Dios.",
+                introCeb: "Ang pagpasalamat usa ka <b>act of worship</b>, dili lang feeling. Sugdi ang imong adlaw pinaagi sa specific nga 'thank you' sa Dios.",
+                introEng: "Thanksgiving is an <b>act of worship</b>, not just a feeling. Start your day with a specific 'thank you' to God.",
                 verse: '"O give thanks unto the Lord; call upon his name: make known his deeds among the people."',
                 ref: "Psalm 105:1 (KJV)",
-                app: "Bisan wala tay daghan, naa tay pagkaon sa lamesa—kini timaan sa faithfulness sa Dios. Dili kinahanglan nga dako ang balay para magpasalamat. Ang ginagmay nga grasya gikan sa Ginoo mao ang pinakadako."
+                appCeb: "Bisan wala tay daghan, naa tay pagkaon sa lamesa—kini timaan sa faithfulness sa Dios. Dili kinahanglan nga dako ang balay para magpasalamat. Ang ginagmay nga grasya gikan sa Ginoo mao ang pinakadako.",
+                appEng: "Even if we don't have much, we have food on the table—this is a sign of God's faithfulness. We don't need a big house to be thankful. The small graces from the Lord are the greatest."
             },
             2: {
                 title: "Call on the Lord",
-                intro: "Ang pag-ampo ug pagpasalamat manag-uban. Dili lang ta mangayo o mag-reklamo. Isip Kristiano, ang atong pag-ampo dapat <b>puno sa pagpasalamat</b>.",
+                introCeb: "Ang pag-ampo ug pagpasalamat manag-uban. Dili lang ta mangayo o mag-reklamo. Isip Kristiano, ang atong pag-ampo dapat <b>puno sa pagpasalamat</b>.",
+                introEng: "Prayer and thanksgiving go together. We don't just ask or complain. As Christians, our prayers should be <b>full of thanksgiving</b>.",
                 verse: '"Seek the Lord, and his strength: seek his face evermore."',
                 ref: "Psalm 105:4 (KJV)",
-                app: "Diha sa mga pagsubok, ang pagtawag sa Ginoo maghatag og kalinaw. Ayaw paghuwat nga mahuman ang problema bag-o ka magpasalamat. I-shift ang focus gikan sa gasa ngadto sa <b>Giver</b>."
+                appCeb: "Diha sa mga pagsubok, ang pagtawag sa Ginoo maghatag og kalinaw. Ayaw paghuwat nga mahuman ang problema bag-o ka magpasalamat. I-shift ang focus gikan sa gasa ngadto sa <b>Giver</b>.",
+                appEng: "In times of trials, calling on the Lord brings peace. Don't wait for the problem to end before you give thanks. Shift your focus from the gift to the <b>Giver</b>."
             },
             3: {
                 title: "Make Known His Deeds",
-                intro: "Ipaambit sa uban ang mga nahimo sa Dios. Ayaw itago ang mga testimony. Ang <b>testimony sharing</b> kay dako kaayo nga bahin sa church life.",
+                introCeb: "Ipaambit sa uban ang mga nahimo sa Dios. Ayaw itago ang mga testimony. Ang <b>testimony sharing</b> kay dako kaayo nga bahin sa church life.",
+                introEng: "Share with others what God has done. Don't hide your testimonies. <b>Testimony sharing</b> is a huge part of church life.",
                 verse: '"Sing unto him, sing psalms unto him: talk ye of all his wondrous works."',
                 ref: "Psalm 105:2 (KJV)",
-                app: "Kon giunsa ka sa Ginoo pagluwas, isulti sa imong pamilya ug mga higala. Ang imong testimony makahatag og paglaum sa uban nga naglisod karon."
+                appCeb: "Kon giunsa ka sa Ginoo pagluwas, isulti sa imong pamilya ug mga higala. Ang imong testimony makahatag og paglaum sa uban nga naglisod karon.",
+                appEng: "However the Lord saved you, tell your family and friends. Your testimony can give hope to others who are struggling right now."
             },
             4: {
                 title: "Seek the Lord",
-                intro: "Pagpangita sa Iyang presensya, dili lang sa Iyang mga gasa. Sa kalibutan nga puno sa distraction, ang pagpangita sa Dios ang tubag.",
+                introCeb: "Pagpangita sa Iyang presensya, dili lang sa Iyang mga gasa. Sa kalibutan nga puno sa distraction, ang pagpangita sa Dios ang tubag.",
+                introEng: "Seek His presence, not just His gifts. In a world full of distractions, seeking God is the answer.",
                 verse: '"Seek the Lord, and his strength: seek his face evermore."',
                 ref: "Psalm 105:4 (KJV)",
-                app: "Spend quiet time with God. Ayaw lang pangayo og blessing, pangitaa ang Iyang nawong. Kung naa nimo ang Ginoo, naa nimo ang tanan."
+                appCeb: "Maggahin og hilom nga panahon uban sa Dios. Ayaw lang pangayo og blessing, pangitaa ang Iyang nawong. Kung naa nimo ang Ginoo, naa nimo ang tanan.",
+                appEng: "Spend quiet time with God. Don't just ask for blessings, seek His face. If you have the Lord, you have everything."
             },
             5: {
                 title: "Remember His Works",
-                intro: "Hinumdumi ang mga answered prayers ug mga pagluwas. Ang pagpasalamat kinahanglan maghari sa atong kasingkasing.",
+                introCeb: "Hinumdumi ang mga answered prayers ug mga pagluwas. Ang pagpasalamat kinahanglan maghari sa atong kasingkasing.",
+                introEng: "Remember the answered prayers and deliverances. Thanksgiving should reign in our hearts.",
                 verse: '"Remember his marvellous works that he hath done; his wonders, and the judgments of his mouth;"',
                 ref: "Psalm 105:5 (KJV)",
-                app: "<b>Paghimo og journal</b> sa mga butang nga gibuhat sa Dios. Kada tuig, isulat ang mga miracles. Kung maglisod ka, balika og basa ang journal ug makita nimo ang faithfulness sa Dios."
+                appCeb: "<b>Paghimo og journal</b> sa mga butang nga gibuhat sa Dios. Kada tuig, isulat ang mga miracles. Kung maglisod ka, balika og basa ang journal ug makita nimo ang faithfulness sa Dios.",
+                appEng: "<b>Make a journal</b> of the things God has done. Every year, write down the miracles. If you struggle, read the journal again and see God's faithfulness."
             }
         };
 
@@ -296,10 +344,18 @@
 
             document.getElementById('d-label').innerText = `STEP 0${stepNumber}`;
             document.getElementById('d-title').innerText = data.title;
-            document.getElementById('d-intro').innerHTML = data.intro;
+            
+            // Cebuano & English para sa Intro
+            document.getElementById('d-intro-ceb').innerHTML = data.introCeb;
+            document.getElementById('d-intro-eng').innerHTML = data.introEng;
+            
+            // KJV Verse
             document.getElementById('d-verse').innerText = data.verse;
             document.getElementById('d-ref').innerText = data.ref;
-            document.getElementById('d-app').innerHTML = data.app;
+            
+            // Cebuano & English para sa Application
+            document.getElementById('d-app-ceb').innerHTML = data.appCeb;
+            document.getElementById('d-app-eng').innerHTML = data.appEng;
 
             staircaseView.classList.add('hidden');
             contentView.classList.add('active');
