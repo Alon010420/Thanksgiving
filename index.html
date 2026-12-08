@@ -67,9 +67,7 @@
             100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
         }
 
-        /* =========================================
-           LANGUAGE TOGGLE BUTTONS
-           ========================================= */
+        /* LANGUAGE TOGGLE BUTTONS */
         .lang-toggle {
             position: absolute;
             top: 40px;
@@ -123,25 +121,16 @@
         }
         #title-view.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
 
-        .title-content { padding: 70px 120px; position: relative; }
+        .title-content { padding: 90px 120px; position: relative; }
 
         .main-title { 
-            font-family: 'Playfair Display', serif; font-size: 120px; color: var(--ivory); 
-            line-height: 1.1; margin-bottom: 10px; text-shadow: 0 10px 30px rgba(0,0,0,0.9); 
+            font-family: 'Playfair Display', serif; font-size: 130px; color: var(--ivory); 
+            line-height: 1.1; margin-bottom: 50px; text-shadow: 0 10px 30px rgba(0,0,0,0.9); 
         }
         .main-title span { color: var(--gold); text-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
         
-        .title-subtitle {
-            font-size: 40px;
-            color: var(--gold);
-            font-weight: 600;
-            letter-spacing: 2px;
-            margin-bottom: 50px;
-            text-shadow: 0 2px 10px #000;
-        }
-        
         .speaker-info { font-size: 35px; color: rgba(255,255,255,0.9); letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
-        .speaker-name { font-family: 'Playfair Display', serif; font-size: 80px; color: var(--ivory); margin-top: 15px; font-weight: 700; text-shadow: 0 10px 30px rgba(0,0,0,0.9); }
+        .speaker-name { font-family: 'Playfair Display', serif; font-size: 85px; color: var(--ivory); margin-top: 15px; font-weight: 700; text-shadow: 0 10px 30px rgba(0,0,0,0.9); }
 
         /* STAIRCASE VIEW */
         #staircase-view { position: absolute; inset: 0; z-index: 20; opacity: 1; visibility: visible; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
@@ -235,14 +224,13 @@
         <div id="title-view">
             <div class="title-content glass-panel">
                 <h1 class="main-title" id="main-title-text">5 Ka Lakang Ngadto sa <br><span>Mapasalamaton nga Kasingkasing</span></h1>
-                <div class="title-subtitle" id="title-sub-text">A Philippine Evangelical Thanksgiving</div>
                 
                 <div class="speaker-info">
                     <span id="speaker-label">Guest Speaker</span>
                     <div class="speaker-name">Ptr. Julius C. Alon</div>
                 </div>
-                <div style="margin-top: 40px; color: rgba(255,255,255,0.5); font-size: 22px; letter-spacing: 2px;">
-                    <span id="press-space-text">Press <b>SPACE</b> to Begin</span>
+                <div style="margin-top: 50px; color: rgba(255,255,255,0.5); font-size: 22px; letter-spacing: 2px;">
+                    <span id="press-space-text">Press <b>SPACE</b> aron Magsugod</span>
                 </div>
             </div>
         </div>
@@ -276,7 +264,7 @@
             <div class="glass-content glass-panel">
                 
                 <div class="sub-slide" id="sub-0">
-                    <span class="step-label" id="d-label">Lakang 01</span>
+                    <span class="step-label" id="d-label">LAKANG 01</span>
                     <h2 class="content-title" id="d-title">Pagpasalamat sa Ginoo</h2>
                     <div class="content-text" id="d-intro"></div>
                 </div>
@@ -289,7 +277,7 @@
                 </div>
 
                 <div class="sub-slide" id="sub-2" style="display: none;">
-                    <span class="step-label" id="d-app-label">Aplikasyon</span>
+                    <span class="step-label" id="d-app-label">APLIKASYON</span>
                     <div class="content-text" id="d-app"></div>
                 </div>
 
@@ -316,14 +304,13 @@
         resize();
 
         // LANGUAGE STATE
-        let currentLang = 'ceb'; // Default kay Cebuano
+        let currentLang = 'ceb';
         let currentStep = null;
         let subSlideIndex = 0;
 
         const translations = {
             ceb: {
                 mainTitle: "5 Ka Lakang Ngadto sa <br><span>Mapasalamaton nga Kasingkasing</span>",
-                subTitle: "Usa ka Philippine Evangelical Thanksgiving",
                 speakerLabel: "Guest Speaker",
                 pressSpace: "Press <b>SPACE</b> aron Magsugod",
                 stepTitles: ["Pagpasalamat", "Pagtawag Kaniya", "Ipahibalo", "Pangitaa Siya", "Hinumdumi"],
@@ -333,7 +320,6 @@
             },
             eng: {
                 mainTitle: "5 Steps to Have a <br><span>Thankful Heart</span>",
-                subTitle: "A Philippine Evangelical Thanksgiving",
                 speakerLabel: "Guest Speaker",
                 pressSpace: "Press <b>SPACE</b> to Begin",
                 stepTitles: ["Give Thanks", "Call on Him", "Make Known", "Seek Him", "Remember"],
@@ -430,28 +416,22 @@
         const staircaseView = document.getElementById('staircase-view');
         const contentView = document.getElementById('content-view');
 
-        // LANGUAGE SWITCHER FUNCTION
         function setLanguage(lang) {
             currentLang = lang;
             
-            // Update Buttons
             document.getElementById('btn-ceb').classList.remove('active');
             document.getElementById('btn-eng').classList.remove('active');
             document.getElementById(`btn-${lang}`).classList.add('active');
 
-            // Update Title Texts
             document.getElementById('main-title-text').innerHTML = translations[lang].mainTitle;
-            document.getElementById('title-sub-text').innerHTML = translations[lang].subTitle;
             document.getElementById('speaker-label').innerHTML = translations[lang].speakerLabel;
             document.getElementById('press-space-text').innerHTML = translations[lang].pressSpace;
             document.getElementById('btn-back').innerHTML = translations[lang].backBtn;
 
-            // Update Staircase Nodes
             for (let i = 1; i <= 5; i++) {
                 document.getElementById(`step-title-${i}`).innerText = translations[lang].stepTitles[i-1];
             }
 
-            // Update Content if currently open
             if (currentStep !== null) {
                 updateContentData();
             }
@@ -477,8 +457,6 @@
         function openStep(stepNumber) {
             currentStep = stepNumber;
             subSlideIndex = 0;
-            
-            // I-load ang content base sa karon nga pinulongan
             updateContentData();
 
             staircaseView.classList.add('hidden');
@@ -519,7 +497,6 @@
             }
         });
 
-        // Initialize Language on Load
         setLanguage('ceb');
     </script>
 </body>
