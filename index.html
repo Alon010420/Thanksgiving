@@ -14,7 +14,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background-color: #051008; /* Deep green background */
+            background-color: #051008;
             overflow: hidden;
             display: flex;
             justify-content: center;
@@ -23,16 +23,18 @@
             width: 100vw;
             font-family: 'Montserrat', sans-serif;
             color: var(--ivory);
-            /* Prevent scrolling and zooming on mobile */
             touch-action: manipulation; 
             -webkit-user-select: none;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Wrapper to fix mobile touch offset issues */
         #wrapper {
             position: relative;
             overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         #presentation {
@@ -80,13 +82,13 @@
             100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
         }
 
-        /* FULLSCREEN BUTTON (Para sa Cellphone ug Laptop) */
+        /* FULLSCREEN BUTTON */
         .fs-btn {
             position: absolute;
             top: 40px;
             left: 50px;
-            z-index: 100;
-            background: rgba(15, 25, 20, 0.6);
+            z-index: 1000;
+            background: rgba(15, 25, 20, 0.8);
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             width: 60px;
@@ -98,19 +100,18 @@
             backdrop-filter: blur(10px);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             color: var(--gold);
-            font-size: 24px;
             transition: all 0.3s ease;
         }
-        .fs-btn:hover { background: rgba(212, 175, 55, 0.2); }
+        .fs-btn:hover { background: rgba(212, 175, 55, 0.3); }
 
         /* LANGUAGE TOGGLE BUTTONS */
         .lang-toggle {
             position: absolute;
             top: 40px;
             right: 50px;
-            z-index: 100;
+            z-index: 1000;
             display: flex;
-            background: rgba(15, 25, 20, 0.6);
+            background: rgba(15, 25, 20, 0.8);
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 50px;
             overflow: hidden;
@@ -157,7 +158,7 @@
         }
         #title-view.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
 
-        .title-content { padding: 90px 120px; position: relative; }
+        .title-content { padding: 90px 120px; position: relative; display: flex; flex-direction: column; align-items: center; }
 
         .main-title { 
             font-family: 'Playfair Display', serif; font-size: 130px; color: var(--ivory); 
@@ -165,12 +166,12 @@
         }
         .main-title span { color: var(--gold); text-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
         
-        .speaker-info { font-size: 35px; color: rgba(255,255,255,0.9); letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
+        .speaker-info { font-size: 35px; color: rgba(255,255,255,0.9); letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 2px 10px #000; margin-bottom: 50px; }
         .speaker-name { font-family: 'Playfair Display', serif; font-size: 85px; color: var(--ivory); margin-top: 15px; font-weight: 700; text-shadow: 0 10px 30px rgba(0,0,0,0.9); }
 
         /* STAIRCASE VIEW */
         #staircase-view { position: absolute; inset: 0; z-index: 20; opacity: 1; visibility: visible; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
-        #staircase-view.hidden { opacity: 0; visibility: hidden; transform: scale(1.5); }
+        #staircase-view.hidden { opacity: 0; visibility: hidden; transform: scale(1.5); pointer-events: none; }
 
         .step-block {
             position: absolute; width: 380px; height: 130px; 
@@ -201,7 +202,7 @@
         #content-view {
             position: absolute; inset: 0; z-index: 50; display: flex; justify-content: center; align-items: center;
             opacity: 0; visibility: hidden; transform: scale(0.9); transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); 
-            background: rgba(0,0,0,0.2);
+            background: rgba(0,0,0,0.2); cursor: pointer; /* Cursor pointer kay pwede i-tap bisan asa */
         }
         #content-view.active { opacity: 1; visibility: visible; transform: scale(1); }
 
@@ -209,6 +210,7 @@
             width: 1500px; min-height: 750px; 
             padding: 70px 100px;
             display: flex; flex-direction: column; justify-content: center; position: relative;
+            cursor: default; /* Ibalik sa normal ang cursor sa sulod */
         }
 
         .step-label { font-size: 30px; color: var(--gold); letter-spacing: 8px; font-weight: 700; text-transform: uppercase; margin-bottom: 20px; display: block; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
@@ -225,9 +227,9 @@
         .content-text b { color: var(--gold); }
 
         /* NAV BUTTONS */
-        .nav-buttons { position: absolute; bottom: 30px; width: 100%; left: 0; display: flex; justify-content: space-between; padding: 0 80px; }
+        .nav-buttons { position: absolute; bottom: 30px; width: 100%; left: 0; display: flex; justify-content: space-between; padding: 0 80px; z-index: 60;}
         .btn {
-            background: rgba(0, 0, 0, 0.4); border: 2px solid var(--gold); color: var(--gold);
+            background: rgba(0, 0, 0, 0.6); border: 2px solid var(--gold); color: var(--gold);
             padding: 15px 45px; font-size: 24px; border-radius: 50px; cursor: pointer; font-weight: 700;
             transition: all 0.3s ease; font-family: 'Montserrat', sans-serif;
             backdrop-filter: blur(10px); text-transform: uppercase; letter-spacing: 2px;
@@ -235,21 +237,20 @@
         .btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 20px rgba(212,175,55,0.5); }
         .btn:disabled { opacity: 0.3; cursor: not-allowed; border-color: #555; color: #555; background: transparent; box-shadow: none; }
 
-        /* =========================================
-           MOBILE PORTRAIT WARNING
-           ========================================= */
+        /* START BUTTON (Para sa Mobile ug Laptop) */
+        .start-btn {
+            background: var(--gold); border: none; color: #000;
+            padding: 20px 60px; font-size: 30px; border-radius: 50px; cursor: pointer; font-weight: 800;
+            transition: all 0.3s ease; font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase; letter-spacing: 3px;
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+        }
+        .start-btn:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(212,175,55,0.6); }
+
+        /* ROTATE WARNING */
         #rotate-warning {
-            position: fixed;
-            inset: 0;
-            background: #051008;
-            z-index: 9999;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--gold);
-            padding: 30px;
+            position: fixed; inset: 0; background: #051008; z-index: 9999; display: none;
+            flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--gold); padding: 30px;
         }
         #rotate-warning i { font-size: 80px; margin-bottom: 20px; animation: rotatePhone 2s infinite ease-in-out;}
         #rotate-warning h2 { font-family: 'Playfair Display', serif; font-size: 40px; margin-bottom: 10px; color: var(--ivory);}
@@ -261,17 +262,13 @@
             100% { transform: rotate(0deg); }
         }
 
-        /* Ipakita ang warning kung cellphone ug portrait */
         @media (max-width: 1024px) and (orientation: portrait) {
-            #rotate-warning {
-                display: flex;
-            }
+            #rotate-warning { display: flex; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ROTATE WARNING (Para sa Cellphone) -->
     <div id="rotate-warning">
         <i>📱</i>
         <h2>Rotate Your Phone</h2>
@@ -291,12 +288,10 @@
                 <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
             </div>
 
-            <!-- FULLSCREEN BUTTON -->
             <div class="fs-btn" onclick="toggleFullScreen()">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
             </div>
 
-            <!-- LANGUAGE TOGGLE -->
             <div class="lang-toggle">
                 <button class="lang-btn active" id="btn-ceb" onclick="setLanguage('ceb')">CEBUANO</button>
                 <button class="lang-btn" id="btn-eng" onclick="setLanguage('eng')">ENGLISH</button>
@@ -311,9 +306,9 @@
                         <span id="speaker-label">Guest Speaker</span>
                         <div class="speaker-name">Ptr. Julius C. Alon</div>
                     </div>
-                    <div style="margin-top: 50px; color: rgba(255,255,255,0.5); font-size: 22px; letter-spacing: 2px;">
-                        <span id="press-space-text">Press <b>SPACE</b> aron Magsugod</span>
-                    </div>
+                    
+                    <!-- BAG-ONG START BUTTON -->
+                    <button class="start-btn" onclick="enterStaircase()">START PRESENTATION</button>
                 </div>
             </div>
 
@@ -342,7 +337,7 @@
             </div>
 
             <!-- CONTENT VIEW -->
-            <div id="content-view">
+            <div id="content-view" onclick="handleTapToNext(event)">
                 <div class="glass-content glass-panel">
                     
                     <div class="sub-slide" id="sub-0">
@@ -364,10 +359,10 @@
                     </div>
 
                     <div class="nav-buttons">
-                        <button class="btn" id="btn-back" onclick="closeStep()">BALIK SA MGA LAKANG</button>
+                        <button class="btn" id="btn-back" onclick="closeStep(event)">BALIK SA MGA LAKANG</button>
                         <div style="display: flex; gap: 20px;">
-                            <button class="btn" id="btn-prev" onclick="prevSubSlide()">PREV</button>
-                            <button class="btn" id="btn-next" onclick="nextSubSlide()">NEXT</button>
+                            <button class="btn" id="btn-prev" onclick="prevSubSlide(event)">PREV</button>
+                            <button class="btn" id="btn-next" onclick="nextSubSlide(event)">NEXT</button>
                         </div>
                     </div>
                 </div>
@@ -377,7 +372,6 @@
     </div>
 
     <script>
-        // FULLSCREEN TOGGLE FUNCTION
         function toggleFullScreen() {
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen().catch(err => {
@@ -390,7 +384,6 @@
             }
         }
 
-        // AUTO SCALE TO FIT SCREEN (Laptop or Cellphone Landscape)
         const presentation = document.getElementById('presentation');
         const wrapper = document.getElementById('wrapper');
 
@@ -399,10 +392,7 @@
             const scaleY = window.innerHeight / 1080;
             const scale = Math.min(scaleX, scaleY);
             
-            // I-scale ang presentation
             presentation.style.transform = `scale(${scale})`;
-            
-            // I-adjust ang wrapper aron dili mawala ang touch area sa cellphone
             wrapper.style.width = `${1920 * scale}px`;
             wrapper.style.height = `${1080 * scale}px`;
         }
@@ -410,7 +400,6 @@
         window.addEventListener('orientationchange', resize);
         resize();
 
-        // LANGUAGE STATE
         let currentLang = 'ceb';
         let currentStep = null;
         let subSlideIndex = 0;
@@ -419,7 +408,6 @@
             ceb: {
                 mainTitle: "5 Ka Lakang Ngadto sa <br><span>Mapasalamaton nga Kasingkasing</span>",
                 speakerLabel: "Guest Speaker",
-                pressSpace: "Press <b>SPACE</b> aron Magsugod",
                 stepTitles: ["Pagpasalamat", "Pagtawag Kaniya", "Ipahibalo", "Pangitaa Siya", "Hinumdumi"],
                 stepLabel: "LAKANG",
                 appLabel: "APLIKASYON",
@@ -428,7 +416,6 @@
             eng: {
                 mainTitle: "5 Steps to Have a <br><span>Thankful Heart</span>",
                 speakerLabel: "Guest Speaker",
-                pressSpace: "Press <b>SPACE</b> to Begin",
                 stepTitles: ["Give Thanks", "Call on Him", "Make Known", "Seek Him", "Remember"],
                 stepLabel: "STEP",
                 appLabel: "APPLICATION",
@@ -532,7 +519,6 @@
 
             document.getElementById('main-title-text').innerHTML = translations[lang].mainTitle;
             document.getElementById('speaker-label').innerHTML = translations[lang].speakerLabel;
-            document.getElementById('press-space-text').innerHTML = translations[lang].pressSpace;
             document.getElementById('btn-back').innerHTML = translations[lang].backBtn;
 
             for (let i = 1; i <= 5; i++) {
@@ -571,7 +557,8 @@
             updateSubSlide();
         }
 
-        function closeStep() {
+        function closeStep(e) {
+            if(e) e.stopPropagation();
             contentView.classList.remove('active');
             setTimeout(() => { staircaseView.classList.remove('hidden'); }, 300);
             currentStep = null;
@@ -587,11 +574,26 @@
             document.getElementById('btn-next').disabled = (subSlideIndex === 2);
         }
 
-        function nextSubSlide() { if (subSlideIndex < 2) { subSlideIndex++; updateSubSlide(); } }
-        function prevSubSlide() { if (subSlideIndex > 0) { subSlideIndex--; updateSubSlide(); } }
+        function nextSubSlide(e) { 
+            if(e) e.stopPropagation();
+            if (subSlideIndex < 2) { subSlideIndex++; updateSubSlide(); } 
+        }
+        
+        function prevSubSlide(e) { 
+            if(e) e.stopPropagation();
+            if (subSlideIndex > 0) { subSlideIndex--; updateSubSlide(); } 
+        }
+
+        // BAG-ONG FEATURE: Tap anywhere to go next
+        function handleTapToNext(e) {
+            // Kung ang gitap kay ang background ra (dili button), adto sa sunod
+            if (!e.target.closest('.btn') && !e.target.closest('.lang-toggle') && !e.target.closest('.fs-btn')) {
+                nextSubSlide(e);
+            }
+        }
 
         document.addEventListener('keydown', (e) => {
-            if (!titleView.classList.contains('hidden') && (e.key === ' ' || e.key === 'ArrowRight')) {
+            if (!titleView.classList.contains('hidden') && (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter')) {
                 enterStaircase();
             }
             else if (!staircaseView.classList.contains('hidden') && e.key >= '1' && e.key <= '5') {
